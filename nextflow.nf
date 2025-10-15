@@ -30,7 +30,7 @@ output:
  path "*.rds"  ,emit:g_1_rdsFile00_g_5 
  path "signalling_scripts/*.rmd"  ,emit:g_1_rMarkdown11 
 
-container 'quay.io/viascientific/cellchat2:1.0.4'
+container 'quay.io/viascientific/cellchat2:2.0.0'
 
 script:
 

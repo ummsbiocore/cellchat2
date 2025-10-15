@@ -1,19 +1,21 @@
 CellChat2 is an open-source R toolkit for inferring, visualizing, and analyzing cell–cell communication networks from single-cell RNA-seq and spatial transcriptomics data. It features an expanded ligand–receptor database with functional annotations and comparative analysis capabilities across multiple biological conditions.
 
+## Table of Contents
+- [Features](#features)
+- [Inputs](#inputs)
+- [Outputs](#outputs)
+- [Example Datasets](#example-datasets)
+
+### Features
+
 CellChat2;
 * Systematically infers signaling interactions between cell populations using curated ligand–receptor pairs for both single-cell and spatially resolved transcriptomic datasets 
 * Incorporates an enriched set of molecular interactions, including multimeric complexes and cofactors, with rich functional annotations to improve prediction accuracy 
 * Employs social network analysis, pattern recognition, and manifold learning approaches to quantify communication strength, identify major signaling sources/targets, and compare networks across conditions 
 
-
 Finally, two R shiny apps are generated with relevant plots in Rmarkdown format.
 
-
-### Overview
-
-CellChat is a software package for systematic inference, quantitative analysis and intuitive visualization of cell–cell communication in an easily interpretable way from single-cell transcriptomic data; it also enables comparative analysis of intercellular communication across different conditions.
-
-### Key Use cases
+#### Key Use cases
 
 * **Comparative Analysis Across Conditions:** Comparing inferred communication networks between different biological conditions (e.g., nonlesional vs. lesional skin) to identify conserved pathways, context-specific signaling, and major network rewiring.
 * **Signaling Role Identification:** Applying network centrality metrics (e.g., in-degree, out-degree, betweenness) to predict dominant signal senders, receivers, mediators, and influencers within communication networks.
@@ -74,3 +76,8 @@ CellChat is a software package for systematic inference, quantitative analysis a
 * Visualization App: CellChat2
 * Location: comparison_analysis_result
 
+### Example Datasets
+Example 1. PBMCs from SeuratData package (originally from Kang et al, 2017)
+Source: http://seurat.nygenome.org/src/contrib/ifnb.SeuratData_3.1.0.tar.gz
+Dataset: https://www.viafoundry.com/test_data/cellchat2/stim.rds (stimulation)
+https://www.viafoundry.com/test_data/cellchat2/ctrl.rds (control)
