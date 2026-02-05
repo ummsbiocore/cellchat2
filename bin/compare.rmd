@@ -1,10 +1,7 @@
 ---
 title: "CellChat Analysis Report"
 params:
-  file1: NULL
-  file2: NULL
-  sample1: NULL
-  sample2: NULL
+  file: NULL
 output:
   html_document:
     theme:
@@ -38,17 +35,11 @@ library(downloadthis)
 This report presents a comprehensive analysis of cell–cell communication using the CellChat package. Each section includes visualizations and tables to illustrate key interaction patterns and signaling changes between groups.
 
 ```{r load-cellchat, results='hide'}
-cellchat.NL <- readRDS(params$file1)
-cellchat.LS <- readRDS(params$file2)
+cellchat_list <- readRDS(params$file)
 
-s1 <- params$sample1
-s2 <- params$sample2
+cellchat <- mergeCellChat(cellchat_list, add.names = names(cellchat_list), cell.prefix = TRUE)
 
-object.list1 <- setNames(list(cellchat.NL, cellchat.LS), c(s1, s2))
-cellchat <- mergeCellChat(object.list1, add.names = names(object.list1), cell.prefix = TRUE)
-
-cellchat.NL<-netAnalysis_computeCentrality(cellchat.NL)
-cellchat.LS<-netAnalysis_computeCentrality(cellchat.LS)
+cellchat_list <- lapply(cellchat_list, netAnalysis_computeCentrality)
 
 # cellchat <- readRDS(params$merged_file)
 ```
@@ -317,7 +308,8 @@ download_file(
   <div style="width:48%; text-align:center;">
   
 ```{r circle-plot-1, fig.width=6, fig.height=5}
-object.list <- setNames(list(cellchat.NL, cellchat.LS), c(s1, s2))
+# object.list <- setNames(list(cellchat.NL, cellchat.LS), c(s1, s2))
+object.list <- cellchat_list
 # compute max weight once
 weight.max <- getMaxWeight(object.list, attribute = c("idents", "count"))
 
