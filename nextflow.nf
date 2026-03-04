@@ -29,17 +29,40 @@ output:
 
 container 'quay.io/viascientific/cellchat2:2.0.0'
 
+when:
+params.run_cellchat2 == "yes"
+
 script:
+
+// CellChat2 params
+//* params.ident =  "sctype_classification"  //* @input @label:"Cell labels" @description:"Cell label column name"
+//* params.db_type =  "all"  //* @dropdown @label:"Ligand-receptor type" @options:"all","except_nonprotein","Secreted Signaling","ECM-Receptor","Cell-Cell Contact","Non-protein Signaling" @description:"Subset CellChatDB by ligand-receptor type"
+//* params.smooth =  "no"  //* @dropdown @label:"Project expression data onto PPI network?" @options:"yes","no" @description:"A diffusion process is used to smooth genes’ expression values based on their neighbors’ defined in a high-confidence experimentally validated protein-protein network. This function is useful when analyzing single-cell data with shallow sequencing depth because the projection reduces the dropout effects of signaling genes, in particular for possible zero expression of subunits of ligands/receptors."
+//* params.average_method =  "triMean"  //* @dropdown @label:"Method" @options:"triMean","truncatedMean","thresholdedMean","median" @description:"The method for calculating the average gene expression per cell group."
+//* params.trim =  "0.1"  //* @input @label:"Trim" @description:"The fraction (0 to 0.25) of observations to be trimmed from each end of x before the mean is computed."
+//* params.min_cells =  "10"  //* @input @label:"Min. number of cells" @description:"The minimum number of cells required in each cell group for cell-cell communication."
+//* params.cell_groups =  "no"  //* @dropdown @options:"yes","no" @label:"Subset cell groups?" @show_settings:"params.sources_use","params.targets_use"
+//* params.sources_use =  ""  //* @input @label:"Source cell groups" @description:"Comma separated index or the name of source cell groups" @optional
+//* params.targets_use =  ""  //* @input @label:"Target cell groups" @description:"Comma separated index or the name of target cell groups" @optional
 
 threads = task.cpus
 source_cells = params.sources_use ?: 'FALSE'
 target_cells = params.targets_use ?: 'FALSE'
+
+// species_map = [
+//     "human_hg38_gencode_v32_cellranger_v6"      : "human",
+//     "human_hg38_cellranger_GRCh38-2024-A"       : "human",
+//     "mouse_mm10_gencode_vm23_cellranger_v6"     : "mouse",
+//     "mouse_GRCm39_cellranger_GRCm39-2024-A"      : "mouse"
+// ]
+// organism = species_map.get(params.genome_build, "human")
+
 """
 rds_file="\$(which create_cellchat_obj.R)"
 
 sed -i 's/\\r${'$'}//' "\${rds_file}"
 
-create_cellchat_obj.R ${seurat_obj} ${params.ident} ${params.organism} ${params.db_type} ${threads} ${params.smooth} \
+create_cellchat_obj.R ${seurat_obj} ${params.ident} ${params.species} ${params.db_type} ${threads} ${params.smooth} \
     ${params.cell_groups} ${source_cells} ${target_cells} ${params.trim} ${params.min_cells}
 
 rmd_file="\$(which signalling.rmd)"
@@ -47,6 +70,7 @@ mkdir -p signalling_scripts
 
 cp "\${rmd_file}" signalling_scripts/
 """
+
 }
 
 
