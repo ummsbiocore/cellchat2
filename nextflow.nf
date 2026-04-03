@@ -27,7 +27,7 @@ output:
  path "signalling_scripts/*.rmd"  ,emit:g_1_rMarkdown11 
  path "cellchat_list.rds"  ,emit:g_1_rdsFile20_g_5 
 
-container 'quay.io/viascientific/cellchat2:2.0.0'
+container 'quay.io/ummsbiocore/cellchat2:2.0.0'
 
 when:
 params.run_cellchat2 == "yes"
